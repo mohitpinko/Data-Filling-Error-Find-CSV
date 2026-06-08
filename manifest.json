@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Bulk Ads Automation CSV",
+  "version": "2.6",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://ads.telegram.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ads.telegram.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle" 
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png"
+    }
+  }
+}
